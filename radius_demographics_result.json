@@ -1,0 +1,159 @@
+{
+  "success": true,
+  "query": {
+    "latitude": 28.5383,
+    "longitude": -81.5317,
+    "radius_miles": 3
+  },
+  "summary": {
+    "total_population": 70232,
+    "weighted_median_household_income": 109737,
+    "number_of_tracts": 14,
+    "income_range": {
+      "min": 52519,
+      "max": 197153
+    }
+  },
+  "tracts": [
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "014804",
+      "geoid": "12095014804",
+      "distance": 0,
+      "weight": 1.0,
+      "population": 6217,
+      "median_household_income": 54221
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "014814",
+      "geoid": "12095014814",
+      "distance": 0.5007071383076906,
+      "weight": 0.8330976205641031,
+      "population": 6262,
+      "median_household_income": 102989
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "014906",
+      "geoid": "12095014906",
+      "distance": 1.0014142766151617,
+      "weight": 0.6661952411282794,
+      "population": 7346,
+      "median_household_income": 70321
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "014815",
+      "geoid": "12095014815",
+      "distance": 1.0014386248259146,
+      "weight": 0.6661871250580285,
+      "population": 5616,
+      "median_household_income": 197153
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "017120",
+      "geoid": "12095017120",
+      "distance": 1.0014386248264608,
+      "weight": 0.6661871250578464,
+      "population": 6366,
+      "median_household_income": 170786
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "017119",
+      "geoid": "12095017119",
+      "distance": 1.0014142758256797,
+      "weight": 0.66619524139144,
+      "population": 2715,
+      "median_household_income": 119141
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "014806",
+      "geoid": "12095014806",
+      "distance": 1.5021214122577535,
+      "weight": 0.4992928625807488,
+      "population": 4855,
+      "median_household_income": 104658
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "018100",
+      "geoid": "12095018100",
+      "distance": 2.0028285532303234,
+      "weight": 0.3323904822565589,
+      "population": 2859,
+      "median_household_income": 69464
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "017118",
+      "geoid": "12095017118",
+      "distance": 2.0028285469149156,
+      "weight": 0.3323904843616948,
+      "population": 4019,
+      "median_household_income": 140092
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "015003",
+      "geoid": "12095015003",
+      "distance": 2.5035356915382336,
+      "weight": 0.1654881028205888,
+      "population": 7154,
+      "median_household_income": 73750
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "014909",
+      "geoid": "12095014909",
+      "distance": 2.503383446021728,
+      "weight": 0.1655388513260907,
+      "population": 3864,
+      "median_household_income": 87188
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "014809",
+      "geoid": "12095014809",
+      "distance": 2.5035356915384535,
+      "weight": 0.16548810282051551,
+      "population": 3009,
+      "median_household_income": 144297
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "017115",
+      "geoid": "12095017115",
+      "distance": 2.503687838206509,
+      "weight": 0.16543738726449708,
+      "population": 3478,
+      "median_household_income": 118839
+    },
+    {
+      "state": "12",
+      "county": "095",
+      "tract": "017402",
+      "geoid": "12095017402",
+      "distance": 2.5033834460222737,
+      "weight": 0.16553885132590873,
+      "population": 6472,
+      "median_household_income": 52519
+    }
+  ]
+}

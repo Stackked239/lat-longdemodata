@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Geocodio Demographics API",
+    "description": "Get population and household income data by lat/long coordinates",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Demographics by Coordinates",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.geocod.io/v1.9/reverse?q={{lat}},{{long}}&fields=acs-demographics&api_key={{geocodio_api_key}}",
+          "protocol": "https",
+          "host": ["api", "geocod", "io"],
+          "path": ["v1.9", "reverse"],
+          "query": [
+            {
+              "key": "q",
+              "value": "{{lat}},{{long}}",
+              "description": "Latitude and longitude coordinates"
+            },
+            {
+              "key": "fields",
+              "value": "acs-demographics",
+              "description": "Census ACS demographic data including population and income"
+            },
+            {
+              "key": "api_key",
+              "value": "{{geocodio_api_key}}",
+              "description": "Your Geocodio API key"
+            }
+          ]
+        },
+        "description": "Reverse geocode coordinates and append Census demographic data"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Demographics - Direct (with your key)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.geocod.io/v1.9/reverse?q=28.5383,-81.5317&fields=acs-demographics&api_key=3689f36e6ef999ee094f43a4490f0f3f34e3e49",
+          "protocol": "https",
+          "host": ["api", "geocod", "io"],
+          "path": ["v1.9", "reverse"],
+          "query": [
+            {
+              "key": "q",
+              "value": "28.5383,-81.5317",
+              "description": "Example: Apopka, FL coordinates"
+            },
+            {
+              "key": "fields",
+              "value": "acs-demographics",
+              "description": "Census ACS demographic data"
+            },
+            {
+              "key": "api_key",
+              "value": "3689f36e6ef999ee094f43a4490f0f3f34e3e49"
+            }
+          ]
+        },
+        "description": "Test with Apopka coordinates - ready to use immediately"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "lat",
+      "value": "28.5383",
+      "type": "default"
+    },
+    {
+      "key": "long",
+      "value": "-81.5317",
+      "type": "default"
+    },
+    {
+      "key": "geocodio_api_key",
+      "value": "3689f36e6ef999ee094f43a4490f0f3f34e3e49",
+      "type": "default"
+    }
+  ]
+}

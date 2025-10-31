@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "3-Mile Radius Demographics API",
+    "description": "True 3-mile radius demographic queries using free Census data",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Demographics (3-mile radius)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/demographics?lat={{lat}}&lon={{lon}}&radius={{radius}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["demographics"],
+          "query": [
+            {
+              "key": "lat",
+              "value": "{{lat}}",
+              "description": "Latitude"
+            },
+            {
+              "key": "lon",
+              "value": "{{lon}}",
+              "description": "Longitude"
+            },
+            {
+              "key": "radius",
+              "value": "{{radius}}",
+              "description": "Radius in miles"
+            }
+          ]
+        },
+        "description": "Get population and household income within a radius"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Demographics - Direct (Apopka, FL)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/demographics?lat=28.5383&lon=-81.5317&radius=3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["demographics"],
+          "query": [
+            {
+              "key": "lat",
+              "value": "28.5383",
+              "description": "Apopka, FL latitude"
+            },
+            {
+              "key": "lon",
+              "value": "-81.5317",
+              "description": "Apopka, FL longitude"
+            },
+            {
+              "key": "radius",
+              "value": "3",
+              "description": "3 miles"
+            }
+          ]
+        },
+        "description": "Test with Apopka coordinates - ready to use"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Demographics - Orlando",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/demographics?lat=28.5383&lon=-81.3792&radius=3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["demographics"],
+          "query": [
+            {
+              "key": "lat",
+              "value": "28.5383",
+              "description": "Orlando latitude"
+            },
+            {
+              "key": "lon",
+              "value": "-81.3792",
+              "description": "Orlando longitude"
+            },
+            {
+              "key": "radius",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["health"]
+        },
+        "description": "Check if API is running"
+      },
+      "response": []
+    },
+    {
+      "name": "API Documentation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": [""]
+        },
+        "description": "Get API documentation"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "lat",
+      "value": "28.5383",
+      "type": "default"
+    },
+    {
+      "key": "lon",
+      "value": "-81.5317",
+      "type": "default"
+    },
+    {
+      "key": "radius",
+      "value": "3",
+      "type": "default"
+    }
+  ]
+}
