@@ -8,7 +8,7 @@ import os
 
 # Add parent directory to path to import radius_demographics
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-from radius_demographics import get_radius_demographics
+from radius_demographics_fast import get_radius_demographics
 
 app = Flask(__name__)
 

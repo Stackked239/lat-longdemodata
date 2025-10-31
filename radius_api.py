@@ -10,7 +10,7 @@ Usage:
 """
 
 from flask import Flask, request, jsonify
-from radius_demographics import get_radius_demographics
+from radius_demographics_fast import get_radius_demographics
 import os
 
 app = Flask(__name__)
