@@ -11,6 +11,11 @@ Usage:
 import requests
 import math
 import json
+import os
+
+# The Census data API now requires a free API key. Sign up at
+# https://api.census.gov/data/key_signup.html and set CENSUS_API_KEY.
+CENSUS_API_KEY = os.environ.get("CENSUS_API_KEY", "").strip()
 
 def get_radius_demographics(lat, lon, radius_miles=3):
     """
@@ -69,11 +74,14 @@ def get_radius_demographics(lat, lon, radius_miles=3):
     def get_demographics(state, county, tract):
         """Get population and income for a tract."""
         try:
-            r = requests.get(CENSUS_API, params={
+            census_params = {
                 'get': 'B01003_001E,B19013_001E',
                 'for': f'tract:{tract}',
                 'in': f'state:{state} county:{county}'
-            }, timeout=10)
+            }
+            if CENSUS_API_KEY:
+                census_params['key'] = CENSUS_API_KEY
+            r = requests.get(CENSUS_API, params=census_params, timeout=10)
             values = r.json()[1]
             pop = int(values[0]) if values[0] not in ['-666666666', None] else 0
             inc = int(values[1]) if values[1] not in ['-666666666', None] else None

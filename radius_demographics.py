@@ -15,7 +15,11 @@ import json
 # CONFIGURATION
 # =============================================================================
 
-# No API key needed for Census API!
+# The Census data API now requires a free API key. Sign up at
+# https://api.census.gov/data/key_signup.html and set it as the
+# CENSUS_API_KEY environment variable. The geocoding API does not need a key.
+import os
+CENSUS_API_KEY = os.environ.get("CENSUS_API_KEY", "").strip()
 CENSUS_API_BASE = "https://api.census.gov/data/2022/acs/acs5"
 GEOCODING_API = "https://geocoding.geo.census.gov/geocoder/geographies/coordinates"
 
@@ -166,7 +170,9 @@ def get_tract_demographics(state: str, county: str, tract: str) -> Dict:
         'for': f'tract:{tract}',
         'in': f'state:{state} county:{county}'
     }
-    
+    if CENSUS_API_KEY:
+        params['key'] = CENSUS_API_KEY
+
     try:
         response = requests.get(CENSUS_API_BASE, params=params, timeout=10)
         response.raise_for_status()
