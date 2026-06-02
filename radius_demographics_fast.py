@@ -8,6 +8,7 @@ Date: 2025-10-31
 
 import requests
 import math
+import os
 from typing import Dict, List, Tuple
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -16,7 +17,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # CONFIGURATION
 # =============================================================================
 
-# No API key needed for Census API!
+# The Census data API now requires a free API key. Sign up here:
+#   https://api.census.gov/data/key_signup.html
+# Then set it as the CENSUS_API_KEY environment variable (e.g. in the Render
+# dashboard under Environment). The geocoding API below does not need a key.
+CENSUS_API_KEY = os.environ.get("CENSUS_API_KEY", "").strip()
 CENSUS_API_BASE = "https://api.census.gov/data/2022/acs/acs5"
 GEOCODING_API = "https://geocoding.geo.census.gov/geocoder/geographies/coordinates"
 
@@ -151,12 +156,25 @@ def get_tract_demographics(state: str, county: str, tract: str) -> Dict:
         'for': f'tract:{tract}',
         'in': f'state:{state} county:{county}'
     }
-    
+    if CENSUS_API_KEY:
+        params['key'] = CENSUS_API_KEY
+
     try:
         response = requests.get(CENSUS_API_BASE, params=params, timeout=5)
         response.raise_for_status()
+
+        # Without a valid key the Census data API responds 200 but redirects to
+        # an HTML "Missing Key" / "Invalid Key" page instead of JSON. Detect that
+        # explicitly so the cause is obvious instead of a silent empty result.
+        if 'json' not in response.headers.get('Content-Type', '').lower():
+            raise RuntimeError(
+                "Census data API did not return JSON. The CENSUS_API_KEY "
+                "environment variable is missing or invalid. Get a free key at "
+                "https://api.census.gov/data/key_signup.html"
+            )
+
         data = response.json()
-        
+
         if len(data) < 2:
             return None
         
@@ -234,6 +252,17 @@ def get_radius_demographics(lat: float, lon: float, radius_miles: float = 3) -> 
               f"Income ${tract['median_household_income']:,}" if tract['median_household_income'] else "Income N/A")
     
     if not tract_data:
+        if not CENSUS_API_KEY:
+            return {
+                'success': False,
+                'error': (
+                    'No demographic data returned. The CENSUS_API_KEY environment '
+                    'variable is not set, and the US Census data API now requires a '
+                    'free API key. Get one at '
+                    'https://api.census.gov/data/key_signup.html and set it as '
+                    'CENSUS_API_KEY in your Render environment.'
+                )
+            }
         return {
             'success': False,
             'error': 'No demographic data found for any tracts in radius'

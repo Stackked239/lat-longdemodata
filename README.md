@@ -4,6 +4,10 @@
 
 Uses the US Census API to find all census tracts within your specified radius and returns weighted demographic data.
 
+> **⚠️ Requires a free Census API key.** The Census data API now requires a key.
+> Get one (free, ~1 min) at https://api.census.gov/data/key_signup.html and set
+> it as the `CENSUS_API_KEY` environment variable before running or deploying.
+
 ---
 
 ## 🎯 Quick Test Results

@@ -35,6 +35,17 @@ git push -u origin main
   - **Start Command**: `python radius_api.py`
   - **Instance Type**: `Free`
 
+**⚠️ Required: Add the Census API key**
+
+The US Census data API now requires a free API key. Without it, every request
+returns `"success": false`.
+
+1. Get a free key (takes ~1 min): https://api.census.gov/data/key_signup.html
+2. In Render → your service → **Environment** → **Add Environment Variable**:
+   - **Key**: `CENSUS_API_KEY`
+   - **Value**: *(the key from your email)*
+3. Save — Render redeploys automatically.
+
 **3. Wait for deployment** (2-3 minutes)
 
 **4. Your API is live!**
@@ -196,6 +207,12 @@ https://YOUR-URL/demographics?lat=40.7128&lon=-74.0060&radius=5
 ### API returns 500 error
 - **Check logs**: Each platform has a logs viewer
 - **Common issue**: Missing dependencies (already fixed in requirements.txt)
+
+### API returns `{"success": false, "error": "...CENSUS_API_KEY..."}`
+- **Cause**: The Census data API now requires a free API key, and the
+  `CENSUS_API_KEY` environment variable is not set (or is invalid).
+- **Solution**: Sign up at https://api.census.gov/data/key_signup.html and add
+  `CENSUS_API_KEY` to your service's environment variables, then redeploy.
 
 ---
 
